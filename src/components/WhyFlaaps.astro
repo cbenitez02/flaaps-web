@@ -1,0 +1,96 @@
+---
+const features = [
+  {
+    title: 'Custom Development',
+    description: 'Soluciones hechas a medida desde cero.',
+    delay: '0.1s',
+  },
+  {
+    title: 'No Templates',
+    description: 'Diseño y código único para cada cliente.',
+    delay: '0.2s',
+  },
+  {
+    title: 'Performance-first',
+    description: 'Optimización extrema de velocidad de carga.',
+    delay: '0.3s',
+  },
+  {
+    title: 'SEO from day one',
+    description: 'Arquitectura semántica lista para posicionar.',
+    delay: '0.4s',
+  },
+  {
+    title: 'Responsive',
+    description: 'Experiencia perfecta en cualquier dispositivo.',
+    delay: '0.1s',
+  },
+  {
+    title: 'Scalability',
+    description: 'Sistemas preparados para crecer contigo.',
+    delay: '0.2s',
+  },
+  {
+    title: 'Clean Code',
+    description: 'Bases de código mantenibles y eficientes.',
+    delay: '0.3s',
+  },
+  {
+    title: 'Technical Consulting',
+    description: 'Asesoramiento experto en tecnología.',
+    delay: '0.4s',
+  },
+];
+---
+
+<section
+  class="section-viewport px-margin-mobile md:px-margin-desktop border-t border-outline-variant/10"
+  id="why"
+>
+  <div class="max-w-4xl mx-auto text-center mb-8 md:mb-10 reveal-up">
+    <span
+      class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-3 block"
+      >El Estándar Flaaps</span
+    >
+    <h2
+      class="font-headline-lg text-3xl md:text-5xl text-primary tracking-tighter"
+    >
+      Por qué Flaaps
+    </h2>
+  </div>
+  <div
+    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 max-w-max-width mx-auto"
+  >
+    {
+      features.map((feature) => (
+        <div
+          class="why-card reveal-up bg-surface-container-low/90 backdrop-blur-md border border-outline-variant/10 rounded-2xl p-5 md:p-6 flex flex-col gap-3"
+          style={`--reveal-delay: ${feature.delay};`}
+        >
+          <div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant/20">
+            <svg
+              class="text-primary"
+              fill="none"
+              height="16"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="16"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <h4 class="font-headline-md font-bold text-base md:text-lg text-primary">
+            {feature.title}
+          </h4>
+          <p class="font-body-md text-sm text-on-surface-variant/80">
+            {feature.description}
+          </p>
+        </div>
+      ))
+    }
+  </div>
+</section>

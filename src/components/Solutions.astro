@@ -1,0 +1,84 @@
+---
+const services = [
+  {
+    icon: 'code',
+    title: 'Desarrollo a Medida',
+    description:
+      'Aplicaciones web a medida construidas con frameworks modernos para escala y velocidad.',
+    delay: '0.1s',
+  },
+  {
+    icon: 'web',
+    title: 'Landing Pages',
+    description:
+      'Páginas altamente enfocadas y de alta conversión diseñadas para maximizar el ROI de tu marketing.',
+    delay: '0.2s',
+  },
+  {
+    icon: 'storefront',
+    title: 'Sitios Corporativos',
+    description:
+      'Plataformas corporativas completas que establecen autoridad y confianza.',
+    delay: '0.3s',
+  },
+  {
+    icon: 'speed',
+    title: 'Rendimiento',
+    description:
+      'Auditorías y optimizaciones para alcanzar puntuaciones perfectas en Lighthouse y tiempos de carga de milisegundos.',
+    delay: '0.1s',
+  },
+  {
+    icon: 'search',
+    title: 'SEO Técnico',
+    description:
+      'Marcado estructural y arquitectura semántica HTML para dominar los rankings de búsqueda.',
+    delay: '0.2s',
+  },
+  {
+    icon: 'architecture',
+    title: 'Consultoría',
+    description:
+      'Orientación estratégica sobre arquitecturas tecnológicas, infraestructura digital y hojas de ruta de productos.',
+    delay: '0.3s',
+  },
+];
+---
+
+<section
+  class="section-viewport px-margin-mobile md:px-margin-desktop"
+  id="solutions"
+>
+  <div class="mb-8 md:mb-10 max-w-3xl reveal-up">
+    <h2
+      class="font-headline-lg text-3xl md:text-4xl lg:text-5xl text-primary tracking-tighter mb-3"
+    >
+      Soluciones
+    </h2>
+    <p class="font-body-lg text-base md:text-lg text-on-surface-variant">
+      Soluciones de ingeniería para cada etapa de tu ciclo de vida digital.
+    </p>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+    {
+      services.map((service) => (
+        <div
+          class="reveal-up bg-surface/50 p-5 md:p-6 rounded-2xl border border-outline-variant/10 card-hover group flex flex-col h-full"
+          style={`transition-delay: ${service.delay};`}
+        >
+          <div class="mb-4 w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant/20 group-hover:border-primary/30 transition-colors">
+            <span class="material-symbols-outlined text-xl text-on-surface-variant group-hover:text-primary transition-colors">
+              {service.icon}
+            </span>
+          </div>
+          <h3 class="font-headline-md text-lg md:text-xl text-primary mb-2">
+            {service.title}
+          </h3>
+          <p class="font-body-md text-sm text-on-surface-variant mt-auto">
+            {service.description}
+          </p>
+        </div>
+      ))
+    }
+  </div>
+</section>

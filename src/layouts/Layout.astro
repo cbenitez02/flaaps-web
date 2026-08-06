@@ -1,0 +1,48 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Flaaps - Estudio Premium de Desarrollo Web',
+  description =
+    'Diseñamos experiencias digitales modernas, increíblemente rápidas y optimizadas para SEO que transforman visitantes en clientes leales.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html class="dark scroll-smooth" lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body
+    class="text-primary selection:bg-primary selection:text-background font-body-md overflow-x-hidden min-h-screen"
+  >
+    <div class="page-grid grid-pattern" aria-hidden="true"></div>
+    <div class="glow-overlay" aria-hidden="true"></div>
+    <div class="relative z-10 w-full min-h-screen">
+      <slot />
+    </div>
+    <script>
+      import '../scripts/interactions.ts';
+    </script>
+  </body>
+</html>

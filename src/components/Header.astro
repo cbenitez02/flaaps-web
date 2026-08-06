@@ -1,0 +1,108 @@
+---
+const navLinks = [
+  { href: '#solutions', label: 'Soluciones' },
+  { href: '#why', label: 'Por qué Flaaps' },
+  { href: '#portfolio', label: 'Portafolio' },
+  { href: '#about', label: 'Nosotros' },
+  { href: '#contact', label: 'Contacto' },
+];
+---
+
+<nav
+  class="fixed top-0 left-0 w-full z-50 bg-background/80 border-b border-outline-variant/10 backdrop-blur-xl transition-all duration-300"
+>
+  <div
+    class="flex justify-between items-center h-[80px] px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto w-full"
+  >
+    <a href="/" class="flex items-center gap-4">
+      <span
+        class="text-headline-md font-headline-md font-bold text-primary tracking-tighter"
+        >Flaaps</span
+      >
+    </a>
+
+    <div class="hidden md:flex items-center gap-10">
+      {
+        navLinks.map((link) => (
+          <a
+            class="text-on-surface-variant font-label-sm text-label-sm uppercase hover:text-primary transition-colors duration-300 hover-underline"
+            href={link.href}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <a
+      href="#contact"
+      class="bg-primary text-background font-label-sm text-label-sm uppercase px-6 py-3 rounded-full hover:scale-105 transition-transform duration-300 hidden md:inline-flex"
+    >
+      Reservar Consulta
+    </a>
+
+    <button
+      id="menu-toggle"
+      type="button"
+      class="md:hidden text-primary"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="material-symbols-outlined" id="menu-icon">menu</span>
+    </button>
+  </div>
+</nav>
+
+<div
+  id="mobile-menu"
+  class="fixed inset-0 z-40 bg-background/95 backdrop-blur-xl pt-[80px] px-margin-mobile hidden md:hidden"
+>
+  <div class="flex flex-col gap-8 py-10">
+    {
+      navLinks.map((link) => (
+        <a
+          class="mobile-nav-link text-on-surface-variant font-label-sm text-label-sm uppercase hover:text-primary transition-colors"
+          href={link.href}
+        >
+          {link.label}
+        </a>
+      ))
+    }
+    <a
+      href="#contact"
+      class="mobile-nav-link bg-primary text-background font-label-sm text-label-sm uppercase px-6 py-3 rounded-full text-center w-max"
+    >
+      Reservar Consulta
+    </a>
+  </div>
+</div>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const icon = document.getElementById('menu-icon');
+  const links = document.querySelectorAll('.mobile-nav-link');
+
+  function closeMenu() {
+    menu?.classList.add('hidden');
+    toggle?.setAttribute('aria-expanded', 'false');
+    if (icon) icon.textContent = 'menu';
+    document.body.classList.remove('overflow-hidden');
+  }
+
+  function openMenu() {
+    menu?.classList.remove('hidden');
+    toggle?.setAttribute('aria-expanded', 'true');
+    if (icon) icon.textContent = 'close';
+    document.body.classList.add('overflow-hidden');
+  }
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    if (isOpen) closeMenu();
+    else openMenu();
+  });
+
+  links.forEach((link) => link.addEventListener('click', closeMenu));
+</script>

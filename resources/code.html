@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="es" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Flaaps - Estudio Premium de Desarrollo Web</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "surface-variant": "#353535",
+                        "on-secondary-container": "#bab8b7",
+                        "on-tertiary": "#2f3131",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-primary-container": "#636565",
+                        "primary-container": "#e2e2e2",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "inverse-on-surface": "#303030",
+                        "inverse-surface": "#e5e2e1",
+                        "secondary": "#c8c6c5",
+                        "on-primary-fixed": "#1a1c1c",
+                        "secondary-container": "#4a4949",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "primary": "#ffffff",
+                        "on-primary": "#2f3131",
+                        "on-error": "#690005",
+                        "on-surface-variant": "#c4c7c8",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-primary-fixed-variant": "#454747",
+                        "surface-container-high": "#2a2a2a",
+                        "on-tertiary-container": "#636565",
+                        "surface-container": "#1f2020",
+                        "outline": "#8e9192",
+                        "on-secondary-fixed-variant": "#474646",
+                        "outline-variant": "#444748",
+                        "surface-container-highest": "#353535",
+                        "tertiary-container": "#e2e2e2",
+                        "inverse-primary": "#5d5f5f",
+                        "surface-tint": "#c6c6c7",
+                        "error-container": "#93000a",
+                        "surface": "#131313",
+                        "on-surface": "#e5e2e1",
+                        "surface-container-low": "#1b1c1c",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#e2e2e2",
+                        "surface-bright": "#393939",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-dim": "#131313",
+                        "tertiary": "#ffffff",
+                        "on-secondary": "#313030",
+                        "background": "#131313",
+                        "on-background": "#e5e2e1",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#c6c6c7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "max-width": "1440px",
+                        "lg": "6rem",
+                        "xl": "12rem",
+                        "sm": "1rem",
+                        "xs": "0.5rem",
+                        "unit": "4px",
+                        "margin-desktop": "80px",
+                        "gutter": "32px",
+                        "md": "3rem",
+                        "margin-mobile": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Geist"],
+                        "display-xl-mobile": ["Geist"],
+                        "label-sm": ["Geist"],
+                        "display-xl": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "display-xl-mobile": ["56px", { "lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-xl": ["96px", { "lineHeight": "1.05", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["20px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+        
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 80px 80px;
+            background-position: center top;
+            transition: background-position 0.2s ease-out;
+        }
+
+        .glow-overlay {
+            background: radial-gradient(800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.04), transparent 40%);
+            transition: opacity 0.3s ease;
+        }
+
+        .card-hover {
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card-hover:hover {
+            border-color: rgba(255,255,255,0.2);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5), 0 0 40px -10px rgba(255,255,255,0.05);
+        }
+        
+        .ambient-shadow {
+            box-shadow: 0 0 50px 0 rgba(0,0,0,0.6);
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .hover-underline {
+            position: relative;
+        }
+        
+        .hover-underline::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: currentColor;
+            transform-origin: bottom right;
+            transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+        }
+        
+        .hover-underline:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal-up, .card-hover, .grid-pattern, .glow-overlay, .hover-underline::after {
+                transition: none !important;
+                transform: none !important;
+                opacity: 1 !important;
+            }
+            .grid-pattern {
+                background-position: center top !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-primary selection:bg-primary selection:text-background font-body-md overflow-x-hidden min-h-screen">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center h-[80px] px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto bg-background/80 dark:bg-background/80 border-b border-outline-variant/10 backdrop-blur-xl transition-all duration-300">
+<div class="flex items-center gap-4">
+<img alt="Flaaps Logo" class="w-8 h-8 object-contain hidden" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlMXS-tFpyg1pbJZ1nJH2xidG0nJP8fOisbLaOAs6Q70FNRdPA204zfTD7vetjUVzyCZSqdiGFAWQpNC8ySkg95IUDmPBCuYryM8roly53c0fiMEJF1pY5mTJt69n0QdxnuXqVQPsLpD6IjA0K1jE9T6QXEt8ZfCBJDvO_ehOcb4YArrxJm66Njc_Eki-haaUARb9TbnbiPIXLlvOg6kxEs9imXHhaETVFc9CRHFcPpfbYMbqrOY1Q"/>
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary tracking-tighter">Flaaps</span>
+</div>
+<div class="hidden md:flex items-center gap-10">
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-sm text-label-sm uppercase hover:text-primary dark:hover:text-primary transition-colors duration-300 hover-underline" href="#solutions">Soluciones</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-sm text-label-sm uppercase hover:text-primary dark:hover:text-primary transition-colors duration-300 hover-underline" href="#portfolio">Portafolio</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-sm text-label-sm uppercase hover:text-primary dark:hover:text-primary transition-colors duration-300 hover-underline" href="#why">Por qué Flaaps</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-sm text-label-sm uppercase hover:text-primary dark:hover:text-primary transition-colors duration-300 hover-underline" href="#about">Nosotros</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-sm text-label-sm uppercase hover:text-primary dark:hover:text-primary transition-colors duration-300 hover-underline" href="#contact">Contacto</a>
+</div>
+<button class="bg-primary text-background font-label-sm text-label-sm uppercase px-6 py-3 rounded-full hover:scale-105 transition-transform duration-300 hidden md:block">
+            Reservar Consulta
+        </button>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</nav>
+<main class="w-full max-w-max-width mx-auto pt-[80px]">
+<!-- Hero Section -->
+<section class="hero-section relative min-h-screen flex flex-col justify-center items-center px-margin-mobile md:px-margin-desktop overflow-hidden grid-pattern py-24" style="background-position: center top;">
+<div class="glow-overlay absolute inset-0 pointer-events-none z-0" style="--mouse-x: 50%; --mouse-y: 50%;"></div>
+<div class="relative z-10 w-full flex flex-col items-center">
+<div class="text-center max-w-5xl mx-auto flex flex-col items-center gap-10">
+<div class="reveal-up inline-flex items-center gap-3 px-5 py-2.5 bg-surface-container/50 backdrop-blur-sm rounded-full border border-outline-variant/20 is-visible" style="transition-delay: 0.1s;">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Estudio Premium de Desarrollo Web</span>
+</div>
+<h1 class="reveal-up text-primary tracking-tighter is-visible text-6xl md:text-8xl" style="transition-delay: 0.2s;">Ingeniería digital para marcas que dominan su mercado.</h1>
+<p class="reveal-up font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto is-visible" style="transition-delay: 0.3s;">Diseñamos experiencias digitales modernas, increíblemente rápidas y optimizadas para SEO que transforman visitantes en clientes leales. El diseño minimalista se une a un rendimiento sin compromisos.</p>
+<div class="reveal-up flex flex-col sm:flex-row gap-6 mt-6 is-visible" style="transition-delay: 0.4s;">
+<button class="bg-primary text-background font-label-sm text-label-sm uppercase px-10 py-5 rounded-full hover:scale-105 transition-transform duration-300 flex items-center justify-center gap-2 group">
+                        Empieza tu Proyecto
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<a class="flex items-center justify-center bg-transparent border border-outline-variant/30 text-primary font-label-sm text-label-sm uppercase px-10 py-5 rounded-full hover:bg-surface-container/50 hover:border-outline-variant/50 transition-all duration-300" href="#portfolio">
+                        Ver Portafolio
+                    </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Solutions Section -->
+<section class="px-margin-mobile md:px-margin-desktop py-16 mt-16" id="solutions">
+<div class="mb-16 max-w-3xl reveal-up is-visible">
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tighter mb-6">Soluciones</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Soluciones de ingeniería para cada etapa de tu ciclo de vida digital.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+<!-- Service Card 1 -->
+<div class="reveal-up bg-surface/50 p-10 rounded-2xl border border-outline-variant/10 card-hover group flex flex-col h-full is-visible" style="transition-delay: 0.1s;">
+<div class="mb-10 w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant/20 group-hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-2xl text-on-surface-variant group-hover:text-primary transition-colors">code</span>
+</div>
+<h3 class="font-headline-md text-2xl text-primary mb-4">Desarrollo a Medida</h3>
+<p class="font-body-md text-on-surface-variant mt-auto">Aplicaciones web a medida construidas con frameworks modernos para escala y velocidad.</p>
+</div>
+<!-- Service Card 2 -->
+<div class="reveal-up bg-surface/50 p-10 rounded-2xl border border-outline-variant/10 card-hover group flex flex-col h-full is-visible" style="transition-delay: 0.2s;">
+<div class="mb-10 w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant/20 group-hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-2xl text-on-surface-variant group-hover:text-primary transition-colors">web</span>
+</div>
+<h3 class="font-headline-md text-2xl text-primary mb-4">Landing Pages</h3>
+<p class="font-body-md text-on-surface-variant mt-auto">Páginas altamente enfocadas y de alta conversión diseñadas para maximizar el ROI de tu marketing.</p>
+</div>
+<!-- Service Card 3 -->
+<div class="reveal-up bg-surface/50 p-10 rounded-2xl border border-outline-variant/10 card-hover group flex flex-col h-full is-visible" style="transition-delay: 0.3s;">
+<div class="mb-10 w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant/20 group-hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-2xl text-on-surface-variant group-hover:text-primary transition-colors">storefront</span>
+</div>
+<h3 class="font-headline-md text-2xl text-primary mb-4">Sitios Corporativos</h3>
+<p class="font-body-md text-on-surface-variant mt-auto">Plataformas corporativas completas que establecen autoridad y confianza.</p>
+</div>
+<!-- Service Card 4 -->
+<div class="reveal-up bg-surface/50 p-10 rounded-2xl border border-outline-variant/10 card-hover group flex flex-col h-full is-visible" style="transition-delay: 0.1s;">
+<div class="mb-10 w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant/20 group-hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-2xl text-on-surface-variant group-hover:text-primary transition-colors">speed</span>
+</div>
+<h3 class="font-headline-md text-2xl text-primary mb-4">Rendimiento</h3>
+<p class="font-body-md text-on-surface-variant mt-auto">Auditorías y optimizaciones para alcanzar puntuaciones perfectas en Lighthouse y tiempos de carga de milisegundos.</p>
+</div>
+<!-- Service Card 5 -->
+<div class="reveal-up bg-surface/50 p-10 rounded-2xl border border-outline-variant/10 card-hover group flex flex-col h-full is-visible" style="transition-delay: 0.2s;">
+<div class="mb-10 w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant/20 group-hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-2xl text-on-surface-variant group-hover:text-primary transition-colors">search</span>
+</div>
+<h3 class="font-headline-md text-2xl text-primary mb-4">SEO Técnico</h3>
+<p class="font-body-md text-on-surface-variant mt-auto">Marcado estructural y arquitectura semántica HTML para dominar los rankings de búsqueda.</p>
+</div>
+<!-- Service Card 6 -->
+<div class="reveal-up bg-surface/50 p-10 rounded-2xl border border-outline-variant/10 card-hover group flex flex-col h-full is-visible" style="transition-delay: 0.3s;">
+<div class="mb-10 w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant/20 group-hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-2xl text-on-surface-variant group-hover:text-primary transition-colors">architecture</span>
+</div>
+<h3 class="font-headline-md text-2xl text-primary mb-4">Consultoría</h3>
+<p class="font-body-md text-on-surface-variant mt-auto">Orientación estratégica sobre arquitecturas tecnológicas, infraestructura digital y hojas de ruta de productos.</p>
+</div>
+</div>
+</section>
+<!-- Why Flaaps Section -->
+<section class="px-margin-mobile md:px-margin-desktop border-t border-outline-variant/10 bg-gradient-to-b from-transparent to-surface-container-lowest/50 py-16 mt-16" id="why">
+<div class="max-w-4xl mx-auto text-center mb-20 reveal-up is-visible">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-4 block">El Estándar Flaaps</span>
+<h2 class="font-headline-lg text-5xl md:text-6xl text-primary tracking-tighter mb-8">Por qué Flaaps</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-max-width mx-auto">
+<div class="reveal-up bg-surface-container-low/90 backdrop-blur-md border border-outline-variant/10 rounded-2xl p-8 flex flex-col gap-4 hover:-translate-y-2 hover:border-outline-variant/30 transition-all duration-300 is-visible" style="transition-delay: 0.1s;">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant/20 mb-2">
+<svg class="text-primary" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</div>
+<h4 class="font-headline-md font-bold text-xl text-primary">Custom Development</h4>
+<p class="font-body-md text-sm text-on-surface-variant/80">Soluciones hechas a medida desde cero.</p>
+</div>
+<div class="reveal-up bg-surface-container-low/90 backdrop-blur-md border border-outline-variant/10 rounded-2xl p-8 flex flex-col gap-4 hover:-translate-y-2 hover:border-outline-variant/30 transition-all duration-300 is-visible" style="transition-delay: 0.2s;">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant/20 mb-2">
+<svg class="text-primary" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</div>
+<h4 class="font-headline-md font-bold text-xl text-primary">No Templates</h4>
+<p class="font-body-md text-sm text-on-surface-variant/80">Diseño y código único para cada cliente.</p>
+</div>
+<div class="reveal-up bg-surface-container-low/90 backdrop-blur-md border border-outline-variant/10 rounded-2xl p-8 flex flex-col gap-4 hover:-translate-y-2 hover:border-outline-variant/30 transition-all duration-300 is-visible" style="transition-delay: 0.3s;">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant/20 mb-2">
+<svg class="text-primary" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</div>
+<h4 class="font-headline-md font-bold text-xl text-primary">Performance-first</h4>
+<p class="font-body-md text-sm text-on-surface-variant/80">Optimización extrema de velocidad de carga.</p>
+</div>
+<div class="reveal-up bg-surface-container-low/90 backdrop-blur-md border border-outline-variant/10 rounded-2xl p-8 flex flex-col gap-4 hover:-translate-y-2 hover:border-outline-variant/30 transition-all duration-300 is-visible" style="transition-delay: 0.4s;">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant/20 mb-2">
+<svg class="text-primary" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</div>
+<h4 class="font-headline-md font-bold text-xl text-primary">SEO from day one</h4>
+<p class="font-body-md text-sm text-on-surface-variant/80">Arquitectura semántica lista para posicionar.</p>
+</div>
+<div class="reveal-up bg-surface-container-low/90 backdrop-blur-md border border-outline-variant/10 rounded-2xl p-8 flex flex-col gap-4 hover:-translate-y-2 hover:border-outline-variant/30 transition-all duration-300 is-visible" style="transition-delay: 0.1s;">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant/20 mb-2">
+<svg class="text-primary" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</div>
+<h4 class="font-headline-md font-bold text-xl text-primary">Responsive</h4>
+<p class="font-body-md text-sm text-on-surface-variant/80">Experiencia perfecta en cualquier dispositivo.</p>
+</div>
+<div class="reveal-up bg-surface-container-low/90 backdrop-blur-md border border-outline-variant/10 rounded-2xl p-8 flex flex-col gap-4 hover:-translate-y-2 hover:border-outline-variant/30 transition-all duration-300 is-visible" style="transition-delay: 0.2s;">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant/20 mb-2">
+<svg class="text-primary" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</div>
+<h4 class="font-headline-md font-bold text-xl text-primary">Scalability</h4>
+<p class="font-body-md text-sm text-on-surface-variant/80">Sistemas preparados para crecer contigo.</p>
+</div>
+<div class="reveal-up bg-surface-container-low/90 backdrop-blur-md border border-outline-variant/10 rounded-2xl p-8 flex flex-col gap-4 hover:-translate-y-2 hover:border-outline-variant/30 transition-all duration-300 is-visible" style="transition-delay: 0.3s;">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant/20 mb-2">
+<svg class="text-primary" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</div>
+<h4 class="font-headline-md font-bold text-xl text-primary">Clean Code</h4>
+<p class="font-body-md text-sm text-on-surface-variant/80">Bases de código mantenibles y eficientes.</p>
+</div>
+<div class="reveal-up bg-surface-container-low/90 backdrop-blur-md border border-outline-variant/10 rounded-2xl p-8 flex flex-col gap-4 hover:-translate-y-2 hover:border-outline-variant/30 transition-all duration-300 is-visible" style="transition-delay: 0.4s;">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant/20 mb-2">
+<svg class="text-primary" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</div>
+<h4 class="font-headline-md font-bold text-xl text-primary">Technical Consulting</h4>
+<p class="font-body-md text-sm text-on-surface-variant/80">Asesoramiento experto en tecnología.</p>
+</div>
+</div>
+</section>
+<!-- Portfolio Section -->
+<section class="px-margin-mobile md:px-margin-desktop border-t border-outline-variant/10 py-16 mt-16" id="portfolio">
+<div class="mb-16 max-w-3xl reveal-up is-visible">
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tighter mb-6">Proyectos Recientes</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Una selección de nuestros trabajos más destacados, donde la ingeniería y el diseño se encuentran.</p>
+</div>
+<div class="flex flex-col gap-24">
+<!-- Project 1 -->
+<div class="reveal-up group grid grid-cols-1 lg:grid-cols-12 gap-12 items-center is-visible" style="transition-delay: 0.1s;">
+<div class="lg:col-span-8 aspect-[16/10] bg-surface-container-lowest border border-outline-variant/10 rounded-2xl overflow-hidden relative card-hover">
+<img alt="Fintech Project" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500 group-hover:scale-105 transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtdsFnHCHLFLC5H4VZL5dS7K2sRWMpOuqg5Kf-vNS-jhrfgWNJ5EUibrgILRCJ2HA1gdbk8HDb-FUVPv9-kGUzQUk8M0_BWZymlpkrn7B8w3N-hV93SDZ72TxdyVKOfRqHATRaPhN__8WTYQyG0OHxvo97gqnZp2GWgrNaaSRH-fv2sYO-YtRqfJC5N85wQV32-vMvLc_PNnhPUHQ_9lKL_ZAO38Ur8WrHf1A2TGryzEcLAlqexdAU"/>
+</div>
+<div class="lg:col-span-4 flex flex-col gap-6">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-2 block">Fintech</span>
+<h3 class="font-headline-md text-3xl text-primary">Plataforma de Activos Digitales</h3>
+</div>
+<p class="font-body-md text-on-surface-variant">Rediseño completo de interfaz y optimización de arquitectura frontend para mejorar la experiencia de trading en tiempo real.</p>
+<div class="grid grid-cols-2 gap-6 border-t border-outline-variant/10 pt-6 mt-2">
+<div>
+<p class="font-label-sm text-[10px] text-on-surface-variant uppercase mb-1">Métricas</p>
+<p class="font-body-md text-primary">+40% Conversión</p>
+</div>
+<div>
+<p class="font-label-sm text-[10px] text-on-surface-variant uppercase mb-1">Tecnologías</p>
+<p class="font-body-md text-primary">Next.js, Tailwind</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="reveal-up group grid grid-cols-1 lg:grid-cols-12 gap-12 items-center is-visible" style="transition-delay: 0.2s;">
+<div class="lg:col-span-8 lg:order-last aspect-[16/10] bg-surface-container-lowest border border-outline-variant/10 rounded-2xl overflow-hidden relative card-hover">
+<img alt="E-commerce Project" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500 group-hover:scale-105 transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8SOyRgo89CIS0PSBPFCvU2JElFcnDuTJHnoiKNDZfMNqIZWwsSBhTJFkZCRwWvb80OBHczzc8TaA_gappDtnMDn66qXlBqQb6aPOiB6wSV4i0u9SxxSJTOEvUHgkaUMLPZA9yNm58wIGLA6MHp5PuNNIiEhF6c7r21DudfKRdeQudc_Q3zrhlKgC726UT45HMebvxEEVRCwJ7hSt723f3-HJUuwMi21sDmYwMdvFnvdF-pVOaXAVy"/>
+</div>
+<div class="lg:col-span-4 flex flex-col gap-6">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-2 block">E-commerce Premium</span>
+<h3 class="font-headline-md text-3xl text-primary">Experiencia de Marca High-End</h3>
+</div>
+<p class="font-body-md text-on-surface-variant">Desarrollo de escaparate digital inmersivo enfocado en la presentación impecable de productos y rendimiento ultrarrápido.</p>
+<div class="grid grid-cols-2 gap-6 border-t border-outline-variant/10 pt-6 mt-2">
+<div>
+<p class="font-label-sm text-[10px] text-on-surface-variant uppercase mb-1">Métricas</p>
+<p class="font-body-md text-primary">-25% Latencia</p>
+</div>
+<div>
+<p class="font-label-sm text-[10px] text-on-surface-variant uppercase mb-1">Tecnologías</p>
+<p class="font-body-md text-primary">React, Node.js</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="px-margin-mobile md:px-margin-desktop border-t border-b border-outline-variant/10 bg-surface-container-lowest py-16 md:py-24 mt-16" id="about">
+<div class="max-w-max-width mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-24">
+<div class="md:col-span-5 reveal-up flex flex-col justify-start is-visible">
+<span class="font-label-sm text-label-sm text-primary border border-outline-variant/20 px-4 py-2 rounded-full uppercase tracking-widest w-max mb-8">Manifiesto</span>
+<h2 class="font-headline-lg text-4xl md:text-5xl lg:text-6xl text-primary tracking-tighter leading-tight">
+        Ingeniería de vanguardia impulsada por la precisión.
+      </h2>
+</div>
+<div class="md:col-span-7 reveal-up flex flex-col gap-10 justify-center is-visible" style="transition-delay: 0.2s;">
+<p class="font-body-lg text-xl md:text-2xl text-on-surface-variant leading-relaxed">
+        Somos un colectivo de ingenieros y diseñadores obsesionados con la intersección entre el rendimiento técnico y la estética minimalista. No solo construimos sitios; forjamos herramientas digitales de alto rendimiento.
+      </p>
+<p class="font-body-lg text-xl md:text-2xl text-on-surface-variant leading-relaxed">
+        Nuestro enfoque se centra en el código limpio, la arquitectura escalable y las asociaciones a largo plazo. Creemos que cada milisegundo cuenta y que la simplicidad es la máxima sofisticación en el desarrollo web moderno.
+      </p>
+</div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="px-margin-mobile md:px-margin-desktop py-20 md:py-32" id="contact">
+<div class="reveal-up text-center max-w-5xl mx-auto flex flex-col items-center gap-12 is-visible">
+<h2 class="font-display-xl text-5xl md:text-8xl text-primary tracking-tighter leading-none">Construyamos algo excepcional.</h2>
+<p class="font-body-lg text-xl md:text-2xl text-on-surface-variant max-w-2xl">¿Listo para elevar tu presencia digital? Actualmente estamos aceptando nuevos proyectos para el tercer trimestre.</p>
+<button class="mt-8 bg-primary text-background font-label-sm text-sm uppercase px-12 py-6 rounded-full hover:scale-105 transition-transform duration-300">
+                    Iniciar la Conversación
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-16 px-margin-mobile md:px-margin-desktop bg-surface-container-lowest border-t border-outline-variant/10">
+<div class="max-w-max-width mx-auto flex flex-col lg:flex-row justify-between gap-16 lg:gap-8">
+<div class="reveal-up flex flex-col gap-8 lg:w-1/3 is-visible" style="transition-delay: 0.1s;">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-bold text-primary tracking-tighter">Flaaps</span>
+</div>
+<p class="font-body-md text-on-surface-variant max-w-xs">
+                Estudio premium de desarrollo web. Creado para el rendimiento y la precisión.
+            </p>
+<p class="font-body-md text-sm text-on-surface-variant/60 mt-4">
+                © 2026 Flaaps Studio. Todos los derechos reservados.
+            </p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-12 lg:w-2/3">
+<div class="reveal-up flex flex-col gap-6 is-visible" style="transition-delay: 0.2s;">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-widest">Navegación</span>
+<a class="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors hover-underline w-max" href="#solutions">Soluciones</a>
+<a class="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors hover-underline w-max" href="#portfolio">Portafolio</a>
+<a class="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors hover-underline w-max" href="#why">Por qué Flaaps</a>
+</div>
+<div class="reveal-up flex flex-col gap-6 is-visible" style="transition-delay: 0.3s;">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-widest">Compañía</span>
+<a class="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors hover-underline w-max" href="#about">Nosotros</a>
+<a class="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors hover-underline w-max" href="#contact">Contacto</a>
+<a class="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors hover-underline w-max" href="#">Privacidad</a>
+</div>
+<div class="reveal-up flex flex-col gap-6 is-visible" style="transition-delay: 0.4s;">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-widest">Social</span>
+<a class="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors hover-underline w-max" href="#">LinkedIn</a>
+<a class="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors hover-underline w-max" href="#">GitHub</a>
+<a class="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors hover-underline w-max" href="#">Instagram</a>
+</div>
+<div class="reveal-up flex flex-col gap-6 is-visible" style="transition-delay: 0.5s;">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-widest">Contacto</span>
+<a class="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors hover-underline w-max" href="mailto:contacto@flaaps.com">contacto@flaaps.com</a>
+<a class="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors hover-underline w-max" href="https://wa.me/543412421816" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+<p class="font-body-md text-sm text-on-surface-variant">Rosario, Argentina</p>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Respect prefers-reduced-motion
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (!prefersReducedMotion) {
+            // Scroll Reveal Animation
+            const revealElements = document.querySelectorAll('.reveal-up');
+            
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        // Optional: stop observing once revealed
+                        // observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // Interactive Hero Background
+            const heroSection = document.querySelector('.hero-section');
+            const glowOverlay = document.querySelector('.glow-overlay');
+            
+            if (heroSection && glowOverlay) {
+                heroSection.addEventListener('mousemove', (e) => {
+                    const rect = heroSection.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    glowOverlay.style.setProperty('--mouse-x', `${x}px`);
+                    glowOverlay.style.setProperty('--mouse-y', `${y}px`);
+                    
+                    // Subtle parallax on the grid pattern
+                    heroSection.style.backgroundPosition = `calc(50% + ${x * 0.01}px) calc(0% + ${y * 0.01}px)`;
+                });
+                
+                heroSection.addEventListener('mouseleave', () => {
+                    heroSection.style.backgroundPosition = 'center top';
+                    glowOverlay.style.setProperty('--mouse-x', '50%');
+                    glowOverlay.style.setProperty('--mouse-y', '50%');
+                });
+            }
+        } else {
+            // If reduced motion, ensure elements are visible
+            document.querySelectorAll('.reveal-up').forEach(el => el.classList.add('is-visible'));
+        }
+    });
+</script>
+</body></html>
