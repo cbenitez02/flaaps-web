@@ -47,7 +47,7 @@ const features = [
   class="section-viewport px-margin-mobile md:px-margin-desktop border-t border-outline-variant/10"
   id="why"
 >
-  <div class="max-w-4xl mx-auto text-center mb-8 md:mb-10 reveal-up">
+  <div class="max-w-4xl mx-auto text-center mb-8 md:mb-10 gsap-reveal">
     <span
       class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-3 block"
       >El Estándar Flaaps</span
@@ -60,12 +60,12 @@ const features = [
   </div>
   <div
     class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 max-w-max-width mx-auto"
+    style="perspective: 1000px;"
   >
     {
       features.map((feature) => (
         <div
-          class="why-card reveal-up bg-surface-container-low/90 backdrop-blur-md border border-outline-variant/10 rounded-2xl p-5 md:p-6 flex flex-col gap-3"
-          style={`--reveal-delay: ${feature.delay};`}
+          class="gsap-card why-card bg-surface-container-low/90 backdrop-blur-md border border-outline-variant/10 rounded-2xl p-5 md:p-6 flex flex-col gap-3"
         >
           <div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant/20">
             <svg
