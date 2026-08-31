@@ -4,8 +4,8 @@ const projects = [
     category: 'Control de Plagas',
     title: 'CIEM Fumigación',
     description:
-      'Landing de conversión para un servicio de control integral de plagas en CABA y Provincia. Tema oscuro, acento teal y CTAs orientados a presupuesto.',
-    metric: 'Lead generation',
+      'Solución de captación de leads para un servicio de control integral de plagas en CABA y Provincia. Recorrido, CTAs y formularios pensados para convertir consultas en presupuestos.',
+    metric: 'Captación de leads',
     tech: 'Astro, Tailwind',
     image: '/images/projects/ciem-fumigacion.png',
     imageAlt: 'Sitio web de CIEM Fumigación',
@@ -16,8 +16,8 @@ const projects = [
     category: 'Estudio Jurídico',
     title: 'Ridolfi Esteban',
     description:
-      'Sitio institucional para un estudio jurídico en Córdoba. Diseño editorial con tipografía serif, fotografía premium y recorrido claro hacia la consulta.',
-    metric: 'Identidad digital',
+      'Plataforma de presencia y captación para un estudio jurídico en Córdoba. Identidad editorial, recorrido claro y un camino directo hacia la consulta.',
+    metric: 'Canal de consultas',
     tech: 'Astro, Tailwind',
     image: '/images/projects/ridolfi-esteban.png',
     imageAlt: 'Sitio web de Estudio Jurídico Ridolfi',
@@ -35,11 +35,11 @@ const projects = [
     <h2
       class="font-headline-lg text-3xl md:text-4xl lg:text-5xl text-primary tracking-tighter mb-3"
     >
-      Proyectos Recientes
+      Casos recientes
     </h2>
     <p class="font-body-lg text-base md:text-lg text-on-surface-variant">
-      Una selección de nuestros trabajos más destacados, donde la ingeniería y
-      el diseño se encuentran.
+      Casos donde una necesidad de negocio se convirtió en una solución
+      concreta.
     </p>
   </div>
   <div class="flex flex-col gap-8 md:gap-10">
@@ -61,7 +61,7 @@ const projects = [
                 target="_blank"
                 rel="noopener noreferrer"
                 class="block w-full h-full"
-                aria-label={`Ver sitio de ${project.title}`}
+                aria-label={`Ver solución de ${project.title}`}
               >
                 <img
                   alt={project.imageAlt}
@@ -123,7 +123,7 @@ const projects = [
                 rel="noopener noreferrer"
                 class="font-label-sm text-sm text-primary underline underline-offset-4 w-fit"
               >
-                Ver sitio
+                Ver solución
               </a>
             )}
           </div>

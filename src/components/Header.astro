@@ -2,7 +2,7 @@
 const navLinks = [
   { href: '#solutions', label: 'Soluciones' },
   { href: '#why', label: 'Por qué Flaaps' },
-  { href: '#portfolio', label: 'Portafolio' },
+  { href: '#portfolio', label: 'Casos' },
   { href: '#about', label: 'Nosotros' },
   { href: '#contact', label: 'Contacto' },
 ];
@@ -14,11 +14,14 @@ const navLinks = [
   <div
     class="flex justify-between items-center h-[80px] px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto w-full"
   >
-    <a href="/" class="flex items-center gap-4">
-      <span
-        class="text-headline-md font-headline-md font-bold text-primary tracking-tighter"
-        >Flaaps</span
-      >
+    <a href="/" class="flex items-center" aria-label="Flaaps — Inicio">
+      <img
+        src="/images/logo_flaaps_negro.png"
+        alt="Flaaps"
+        width="115"
+        height="36"
+        class="h-8 w-auto md:h-9"
+      />
     </a>
 
     <div class="hidden md:flex items-center gap-10">
@@ -38,7 +41,7 @@ const navLinks = [
       href="#contact"
       class="bg-primary text-background font-label-sm text-label-sm uppercase px-6 py-3 rounded-full hover:scale-105 transition-transform duration-300 hidden md:inline-flex"
     >
-      Reservar Consulta
+      Hablemos
     </a>
 
     <button
@@ -73,7 +76,7 @@ const navLinks = [
       href="#contact"
       class="mobile-nav-link bg-primary text-background font-label-sm text-label-sm uppercase px-6 py-3 rounded-full text-center w-max"
     >
-      Reservar Consulta
+      Hablemos
     </a>
   </div>
 </div>
