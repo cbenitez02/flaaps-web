@@ -1,0 +1,100 @@
+---
+import SectionHead from './SectionHead.astro';
+
+const manifesto = 'No hacemos páginas. Diseñamos la solución que falta.'.split(
+  /(\s+)/,
+);
+
+const steps = [
+  {
+    n: '01',
+    label: 'Entender',
+    title: 'Partimos de tu proceso.',
+    text: 'Primero el problema de negocio; después la tecnología. No partimos de un producto genérico.',
+  },
+  {
+    n: '02',
+    label: 'Construir',
+    title: 'De la idea a producción.',
+    text: 'Diseño, lógica y código únicos para cada cliente, sin terceros de más. Sistemas rápidos, estables y listos para usarse todos los días.',
+  },
+  {
+    n: '03',
+    label: 'Evolucionar',
+    title: 'Socios a largo plazo.',
+    text: 'Evolucionamos el producto cuando cambia tu operación. Acompañamiento experto, no un proyecto que se entrega y se olvida.',
+  },
+];
+---
+
+<section
+  id="method"
+  class="section-block border-y border-hairline bg-surface-container-lowest"
+>
+  <div class="section-shell">
+    <SectionHead index="03" name="Manifiesto & método" meta="Nosotros" />
+
+    <h2
+      data-manifesto
+      class="max-w-[15ch] py-[72px] pb-14 font-geist font-medium text-[clamp(40px,6.6vw,104px)] leading-none tracking-[-0.05em]"
+    >
+      {
+        manifesto.map((part) =>
+          /^\s+$/.test(part) ? (
+            part
+          ) : (
+            <span data-mw>{part}</span>
+          ),
+        )
+      }
+    </h2>
+
+    <div
+      class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,360px),1fr))] gap-8 pb-24"
+      data-reveal
+    >
+      <p
+        class="font-inter text-[clamp(17px,1.4vw,20px)] leading-[1.6] text-on-surface-variant"
+      >
+        Somos un estudio de ingenieros y diseñadores que construye software a
+        medida. No vendemos páginas ni plantillas: diseñamos la herramienta
+        digital que tu operación realmente necesita.
+      </p>
+      <p
+        class="font-inter text-[clamp(17px,1.4vw,20px)] leading-[1.6] text-on-surface-variant"
+      >
+        Trabajamos con código limpio, arquitectura escalable y relaciones a
+        largo plazo. Primero entendemos el problema; después construimos la
+        solución — precisa, mantenible y lista para crecer con el negocio.
+      </p>
+    </div>
+
+    <div class="relative h-px w-full bg-hairline">
+      <div
+        data-process-bar
+        class="absolute inset-y-0 left-0 w-full origin-left scale-x-0 bg-primary"
+      >
+      </div>
+    </div>
+
+    <ol
+      class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-4 pt-10"
+    >
+      {
+        steps.map((step, i) => (
+          <li class="flex flex-col gap-4" data-reveal data-delay={String(i * 80)}>
+            <span class="font-mono text-xs text-outline">
+              {step.n} — {step.label}
+            </span>
+            <h3 class="font-geist font-semibold text-[28px] leading-[1.2] tracking-[-0.02em] text-primary">
+              {step.title}
+            </h3>
+            <p class="font-inter text-base leading-[1.6] text-on-surface-variant">
+              {step.text}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

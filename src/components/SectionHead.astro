@@ -1,0 +1,31 @@
+---
+interface Props {
+  index: string;
+  name: string;
+  meta: string;
+  title?: string;
+  titleMax?: string;
+  description?: string;
+}
+
+const { index, name, meta, title, titleMax, description } = Astro.props;
+---
+
+<div data-reveal>
+  <div class="meta-row">
+    <span>[{index}] {name}</span>
+    <span>{meta}</span>
+  </div>
+  {
+    (title || description) && (
+      <div class="section-intro">
+        {title && (
+          <h2 class="section-title" style={titleMax ? `max-width:${titleMax}` : undefined}>
+            {title}
+          </h2>
+        )}
+        {description && <p class="section-lede">{description}</p>}
+      </div>
+    )
+  }
+</div>

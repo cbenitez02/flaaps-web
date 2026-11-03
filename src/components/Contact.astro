@@ -1,0 +1,199 @@
+---
+import SectionHead from './SectionHead.astro';
+
+const needs = [
+  'Productos a medida',
+  'Sistemas internos',
+  'Integraciones',
+  'Experiencias digitales',
+  'Arquitectura',
+  'Acompañamiento',
+  'Otro / todavía no lo sé',
+];
+
+const inputClass =
+  'h-[52px] w-full rounded-lg border border-input bg-transparent px-4 font-inter text-base text-primary placeholder:text-outline/70';
+---
+
+<section id="contact" class="section-block">
+  <div class="section-shell">
+    <SectionHead index="05" name="Contacto" meta="Rosario, Argentina" />
+
+    <div
+      class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] gap-y-14 gap-x-[clamp(40px,6vw,96px)] pt-16"
+    >
+      <div class="flex flex-col gap-8" data-reveal>
+        <h2
+          class="font-geist font-bold text-[clamp(44px,6vw,92px)] leading-[0.98] tracking-[-0.05em] text-primary"
+        >
+          Construyamos la solución que tu negocio necesita.
+        </h2>
+        <p class="font-inter text-lg leading-[1.6] text-on-surface-variant">
+          ¿Tenés un proceso, un producto o una operación que no encaja en una
+          herramienta genérica? Hablemos.
+        </p>
+        <div>
+          <a
+            href="mailto:contacto@flaaps.com"
+            class="flex items-center justify-between border-t border-hairline py-5 hover:text-primary"
+          >
+            <span class="font-mono text-[11px] tracking-[0.1em] text-outline"
+              >EMAIL</span
+            >
+            <span class="font-inter text-base text-primary"
+              >contacto@flaaps.com →</span
+            >
+          </a>
+          <a
+            href="https://wa.me/543412421816"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-between border-y border-hairline py-5 hover:text-primary"
+          >
+            <span class="font-mono text-[11px] tracking-[0.1em] text-outline"
+              >WHATSAPP</span
+            >
+            <span class="font-inter text-base text-primary"
+              >Escribinos directo ↗</span
+            >
+          </a>
+        </div>
+      </div>
+
+      <div class="relative" data-reveal data-delay="80">
+        <form
+          data-contact-form
+          class="flex flex-col gap-5 rounded-2xl border border-hairline bg-glass-strong p-[clamp(24px,3vw,40px)] backdrop-blur-[12px]"
+          novalidate
+        >
+          <div
+            class="flex justify-between font-mono text-[11px] uppercase tracking-[0.1em] text-outline"
+          >
+            <span>Nuevo proyecto</span>
+            <span>4 campos</span>
+          </div>
+
+          <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] gap-4">
+            <label class="field flex flex-col gap-2" data-field="name">
+              <span
+                class="font-geist font-medium text-xs uppercase tracking-[0.05em] text-outline"
+                >Nombre</span
+              >
+              <input class={inputClass} type="text" name="name" autocomplete="name" required />
+              <span
+                class="items-center gap-1 text-xs text-error"
+                data-error-row
+              >
+                <span class="material-symbols-outlined text-sm">error</span>
+                <span data-error-text></span>
+              </span>
+            </label>
+            <label class="field flex flex-col gap-2" data-field="email">
+              <span
+                class="font-geist font-medium text-xs uppercase tracking-[0.05em] text-outline"
+                >Email</span
+              >
+              <input
+                class={inputClass}
+                type="email"
+                name="email"
+                autocomplete="email"
+                required
+              />
+              <span
+                class="items-center gap-1 text-xs text-error"
+                data-error-row
+              >
+                <span class="material-symbols-outlined text-sm">error</span>
+                <span data-error-text></span>
+              </span>
+            </label>
+          </div>
+
+          <label class="field flex flex-col gap-2" data-field="need">
+            <span
+              class="font-geist font-medium text-xs uppercase tracking-[0.05em] text-outline"
+              >¿Qué necesitás?</span
+            >
+            <select class={inputClass} name="need">
+              <option value="">Elegí un área</option>
+              {needs.map((need) => <option value={need}>{need}</option>)}
+            </select>
+            <span class="items-center gap-1 text-xs text-error" data-error-row>
+              <span class="material-symbols-outlined text-sm">error</span>
+              <span data-error-text></span>
+            </span>
+          </label>
+
+          <label class="field flex flex-col gap-2" data-field="msg">
+            <span
+              class="font-geist font-medium text-xs uppercase tracking-[0.05em] text-outline"
+              >Contanos sobre tu operación</span
+            >
+            <textarea
+              class="min-h-[120px] w-full rounded-lg border border-input bg-transparent px-4 py-3 font-inter text-base text-primary placeholder:text-outline/70"
+              name="msg"
+              rows="4"
+              placeholder="Qué hacen hoy, qué no funciona, qué te gustaría resolver."
+            ></textarea>
+            <span class="items-center gap-1 text-xs text-error" data-error-row>
+              <span class="material-symbols-outlined text-sm">error</span>
+              <span data-error-text></span>
+            </span>
+          </label>
+
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-4">
+            <p class="text-[13px] text-outline">
+              Respondemos desde Rosario, Argentina.
+            </p>
+            <button type="submit" data-snap class="btn btn-primary inline-flex">
+              Iniciar la conversación
+              <span class="material-symbols-outlined btn-arrow">arrow_forward</span>
+            </button>
+          </div>
+        </form>
+
+        <div
+          data-contact-success
+          hidden
+          class="flex min-h-[420px] flex-col gap-6 rounded-2xl border border-hairline bg-glass-strong p-[clamp(24px,3vw,40px)] backdrop-blur-[12px]"
+        >
+          <div
+            class="flex justify-between font-mono text-[11px] uppercase tracking-[0.1em] text-outline"
+          >
+            <span>Mensaje enviado</span>
+            <span data-success-time></span>
+          </div>
+          <div
+            class="flex h-12 w-12 items-center justify-center rounded-full border border-control"
+          >
+            <svg
+              class="text-primary"
+              fill="none"
+              height="20"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="20"
+              aria-hidden="true"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <h3 class="font-geist font-semibold text-[32px] tracking-[-0.02em] text-primary">
+            Gracias, <span data-success-name></span>.
+          </h3>
+          <p class="font-inter text-lg leading-[1.6] text-on-surface-variant">
+            Recibimos tu mensaje. Te vamos a escribir a
+            <span data-success-email></span> para coordinar una primera conversación.
+          </p>
+          <button type="button" data-contact-reset class="btn btn-secondary inline-flex w-max">
+            Enviar otro mensaje
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

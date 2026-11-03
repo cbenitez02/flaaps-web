@@ -1,14 +1,19 @@
 ---
 const navigation = [
   { href: '#solutions', label: 'Soluciones' },
-  { href: '#why', label: 'Por qué Flaaps' },
-  { href: '#portfolio', label: 'Casos' },
+  { href: '#cases', label: 'Casos' },
+  { href: '#method', label: 'Método' },
+  { href: '#standard', label: 'Estándar' },
 ];
 
-const company = [
-  { href: '#about', label: 'Nosotros' },
-  { href: '#contact', label: 'Contacto' },
-  { href: '#', label: 'Privacidad' },
+const contact = [
+  { href: 'mailto:contacto@flaaps.com', label: 'contacto@flaaps.com' },
+  {
+    href: 'https://wa.me/543412421816',
+    label: 'WhatsApp',
+    external: true,
+  },
+  { href: '#contact', label: 'Rosario, Argentina' },
 ];
 
 const social = [
@@ -19,39 +24,37 @@ const social = [
 ---
 
 <footer
-  class="w-full py-16 px-margin-mobile md:px-margin-desktop bg-surface-container-lowest/40 border-t border-outline-variant/10"
+  class="w-full border-t border-hairline bg-surface-container-lowest pt-[72px] pb-8"
 >
-  <div
-    class="max-w-max-width mx-auto flex flex-col lg:flex-row justify-between gap-16 lg:gap-8"
-  >
-    <div class="gsap-reveal flex flex-col gap-8 lg:w-1/3">
-      <a href="/" class="flex items-center w-max" aria-label="Flaaps — Inicio">
-        <img
-          src="/images/logo_flaaps_negro.png"
-          alt="Flaaps"
-          width="115"
-          height="36"
-          class="h-8 w-auto md:h-9"
-        />
-      </a>
-      <p class="font-body-md text-on-surface-variant max-w-[20rem]">
-        Estudio de soluciones digitales a medida. Precisión, rendimiento y
-        software que se adapta a tu negocio.
-      </p>
-      <p class="font-body-md text-sm text-on-surface-variant/60 mt-4">
-        © 2026 Flaaps Studio. Todos los derechos reservados.
-      </p>
-    </div>
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-12 lg:w-2/3">
-      <div class="gsap-reveal flex flex-col gap-6">
+  <div class="section-shell">
+    <div
+      class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,160px),1fr))] gap-12"
+    >
+      <div class="flex flex-col gap-6 max-w-[300px]" data-reveal>
+        <a href="#top" class="flex items-center w-max" aria-label="Flaaps — Inicio">
+          <img
+            src="/images/logo_flaaps_negro.png"
+            alt="Flaaps"
+            width="115"
+            height="36"
+            class="logo-img h-9 w-auto"
+          />
+        </a>
+        <p class="font-inter text-[15px] leading-[1.6] text-on-surface-variant">
+          Estudio de soluciones digitales a medida. Precisión, rendimiento y
+          software que se adapta a tu negocio.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-3.5" data-reveal>
         <span
-          class="font-label-sm text-on-surface-variant uppercase tracking-widest"
+          class="font-geist font-medium text-[11px] uppercase tracking-[0.1em] text-outline"
           >Navegación</span
         >
         {
           navigation.map((link) => (
             <a
-              class="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors hover-underline w-max"
+              class="w-max text-sm text-on-surface-variant hover:text-primary transition-colors"
               href={link.href}
             >
               {link.label}
@@ -59,31 +62,35 @@ const social = [
           ))
         }
       </div>
-      <div class="gsap-reveal flex flex-col gap-6">
+
+      <div class="flex flex-col gap-3.5" data-reveal>
         <span
-          class="font-label-sm text-on-surface-variant uppercase tracking-widest"
-          >Compañía</span
+          class="font-geist font-medium text-[11px] uppercase tracking-[0.1em] text-outline"
+          >Contacto</span
         >
         {
-          company.map((link) => (
+          contact.map((link) => (
             <a
-              class="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors hover-underline w-max"
+              class="w-max text-sm text-on-surface-variant hover:text-primary transition-colors"
               href={link.href}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener noreferrer' : undefined}
             >
               {link.label}
             </a>
           ))
         }
       </div>
-      <div class="gsap-reveal flex flex-col gap-6">
+
+      <div class="flex flex-col gap-3.5" data-reveal>
         <span
-          class="font-label-sm text-on-surface-variant uppercase tracking-widest"
+          class="font-geist font-medium text-[11px] uppercase tracking-[0.1em] text-outline"
           >Social</span
         >
         {
           social.map((link) => (
             <a
-              class="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors hover-underline w-max"
+              class="w-max text-sm text-on-surface-variant hover:text-primary transition-colors"
               href={link.href}
             >
               {link.label}
@@ -91,24 +98,15 @@ const social = [
           ))
         }
       </div>
-      <div class="gsap-reveal flex flex-col gap-6">
-        <span
-          class="font-label-sm text-on-surface-variant uppercase tracking-widest"
-          >Contacto</span
-        >
-        <a
-          class="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors hover-underline w-max"
-          href="mailto:contacto@flaaps.com">contacto@flaaps.com</a
-        >
-        <a
-          class="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors hover-underline w-max"
-          href="https://wa.me/543412421816"
-          target="_blank"
-          rel="noopener noreferrer">WhatsApp</a
-        >
-        <p class="font-body-md text-sm text-on-surface-variant">
-          Rosario, Argentina
-        </p>
+    </div>
+
+    <div
+      class="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-6 text-[13px] text-outline"
+    >
+      <p>© 2026 Flaaps Studio. Todos los derechos reservados.</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-primary">Privacidad</a>
+        <a href="#top" class="hover:text-primary">Volver arriba ↑</a>
       </div>
     </div>
   </div>

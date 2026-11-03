@@ -1,84 +1,163 @@
 ---
+import SectionHead from './SectionHead.astro';
+
 const services = [
   {
     icon: 'code',
     title: 'Productos a medida',
     description:
       'Aplicaciones y plataformas construidas desde cero alrededor de tu operación, no de un template.',
-    delay: '0.1s',
   },
   {
     icon: 'dashboard',
     title: 'Sistemas internos',
     description:
       'Herramientas, paneles y flujos que ordenan el día a día de tu equipo y eliminan el trabajo manual.',
-    delay: '0.2s',
   },
   {
     icon: 'hub',
     title: 'Integraciones',
     description:
       'Conectamos lo que ya usás para que la información fluya sin fricción entre sistemas, equipos y clientes.',
-    delay: '0.3s',
   },
   {
     icon: 'devices',
     title: 'Experiencias digitales',
     description:
       'Presencias y productos de marca diseñados para convertir y operar, no para “tener una web”.',
-    delay: '0.1s',
   },
   {
     icon: 'architecture',
     title: 'Arquitectura',
     description:
       'Definimos la base técnica para que la solución escale con el negocio y no se vuelva un lastre.',
-    delay: '0.2s',
   },
   {
     icon: 'handshake',
     title: 'Acompañamiento',
     description:
       'Socios técnicos a largo plazo: evolucionamos el producto cuando cambia tu operación.',
-    delay: '0.3s',
   },
 ];
 ---
 
-<section
-  class="section-viewport px-margin-mobile md:px-margin-desktop"
-  id="solutions"
->
-  <div class="mb-8 md:mb-10 max-w-3xl gsap-reveal">
-    <h2
-      class="font-headline-lg text-3xl md:text-4xl lg:text-5xl text-primary tracking-tighter mb-3"
+<section id="solutions" class="section-block">
+  <div class="section-shell">
+    <SectionHead
+      index="01"
+      name="Soluciones"
+      meta="06 áreas"
+      title="Cada negocio es distinto."
+      titleMax="14ch"
+      description="Por eso no vendemos paquetes: diseñamos la pieza que falta."
+    />
+
+    <div
+      class="grid items-start gap-[clamp(32px,5vw,80px)] split:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"
     >
-      Soluciones
-    </h2>
-    <p class="font-body-lg text-base md:text-lg text-on-surface-variant">
-      Cada negocio es distinto. Por eso no vendemos paquetes: diseñamos la
-      pieza que falta.
-    </p>
-  </div>
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5" style="perspective: 1000px;">
-    {
-      services.map((service) => (
-        <div
-          class="gsap-card bg-surface/50 p-5 md:p-6 rounded-2xl border border-outline-variant/10 card-hover group flex flex-col h-full"
-        >
-          <div class="mb-4 w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant/20 group-hover:border-primary/30 transition-colors">
-            <span class="material-symbols-outlined text-xl text-on-surface-variant group-hover:text-primary transition-colors">
-              {service.icon}
-            </span>
+      <div class="border-b border-hairline" data-reveal>
+        {
+          services.map((service, i) => (
+            <>
+              <button
+                type="button"
+                data-service-row
+                data-index={i}
+                data-icon={service.icon}
+                data-title={service.title}
+                data-desc={service.description}
+                aria-expanded={i === 0 ? 'true' : 'false'}
+                class="group grid w-full grid-cols-[56px_1fr_32px] items-center gap-4 border-t border-hairline py-[26px] text-left"
+              >
+                <span class="font-mono text-xs text-outline">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span class="svc-title font-geist font-normal text-[clamp(24px,2.6vw,40px)] tracking-[-0.03em] text-on-surface-variant transition-[color,transform] duration-500 ease-[var(--ease-brand)] group-data-[active=true]:translate-x-3 group-data-[active=true]:text-primary">
+                  {service.title}
+                </span>
+                <span class="svc-arrow material-symbols-outlined text-[22px] text-primary -translate-x-2 opacity-25 transition-all duration-500 ease-[var(--ease-brand)] group-data-[active=true]:translate-x-0 group-data-[active=true]:opacity-100 group-data-[active=true]:max-split:rotate-90">
+                  arrow_forward
+                </span>
+              </button>
+              <div
+                data-service-detail
+                data-index={i}
+                hidden={i !== 0}
+                class="split:hidden pb-7 pl-[72px] font-inter text-base leading-[1.6] text-on-surface-variant"
+              >
+                <p>{service.description}</p>
+                <button
+                  type="button"
+                  data-talk-about
+                  class="btn btn-secondary btn-sm mt-5 inline-flex"
+                >
+                  Hablemos de esto
+                  <span class="material-symbols-outlined btn-arrow">
+                    arrow_forward
+                  </span>
+                </button>
+              </div>
+            </>
+          ))
+        }
+      </div>
+
+      <aside
+        data-service-panel
+        class="sticky top-[120px] hidden min-h-[420px] flex-col gap-7 rounded-2xl border border-hairline bg-glass-strong p-8 backdrop-blur-[12px] split:flex"
+        data-reveal
+        data-delay="80"
+      >
+        <div class="flex items-center justify-between">
+          <div
+            class="flex h-12 w-12 items-center justify-center rounded-2xl border border-control bg-surface-container"
+          >
+            <span
+              class="material-symbols-outlined text-2xl text-primary"
+              data-svc-icon>code</span
+            >
           </div>
-          <h3 class="font-headline-md text-lg md:text-xl text-primary mb-2">
-            {service.title}
+          <span class="font-mono text-xs text-outline"
+            ><span data-svc-num>01</span> / 06</span
+          >
+        </div>
+
+        <div class="mt-auto flex flex-col gap-4">
+          <h3
+            data-svc-title
+            class="font-geist font-semibold text-[32px] leading-[1.15] tracking-[-0.02em] text-primary"
+          >
+            Productos a medida
           </h3>
-          <p class="font-body-md text-sm text-on-surface-variant mt-auto">
-            {service.description}
+          <p data-svc-desc class="font-inter text-lg leading-[1.6] text-on-surface-variant">
+            Aplicaciones y plataformas construidas desde cero alrededor de tu
+            operación, no de un template.
           </p>
         </div>
-      ))
-    }
+
+        <div class="flex gap-1">
+          {
+            services.map((_, i) => (
+              <span
+                data-svc-tick
+                data-index={i}
+                class="h-0.5 flex-1 rounded-[2px] bg-strong data-[active=true]:bg-primary"
+              />
+            ))
+          }
+        </div>
+
+        <div class="flex items-center justify-between gap-4 border-t border-hairline pt-6">
+          <span
+            class="font-geist font-medium text-xs uppercase tracking-[0.05em] text-outline"
+            >¿Es lo que buscás?</span
+          >
+          <button type="button" data-talk-about data-snap class="btn btn-secondary btn-sm inline-flex">
+            Hablemos de esto
+            <span class="material-symbols-outlined btn-arrow">arrow_forward</span>
+          </button>
+        </div>
+      </aside>
+    </div>
   </div>
 </section>

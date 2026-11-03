@@ -1,0 +1,113 @@
+---
+import SectionHead from './SectionHead.astro';
+
+const principles = [
+  {
+    title: 'Built Around You',
+    description: 'Partimos de tu proceso, no de un producto genérico.',
+  },
+  {
+    title: 'No Templates',
+    description: 'Diseño, lógica y código únicos para cada cliente.',
+  },
+  {
+    title: 'Problem-first',
+    description: 'Primero el problema de negocio; después la tecnología.',
+  },
+  {
+    title: 'End-to-end',
+    description: 'De la idea al producto en producción, sin terceros de más.',
+  },
+  {
+    title: 'Performance-first',
+    description: 'Sistemas rápidos, estables y listos para usarse todos los días.',
+  },
+  {
+    title: 'Scalability',
+    description: 'Arquitecturas preparadas para crecer con tu operación.',
+  },
+  {
+    title: 'Clean Code',
+    description: 'Bases mantenibles, documentadas y fáciles de evolucionar.',
+  },
+  {
+    title: 'Technical Partner',
+    description: 'Acompañamiento experto, no un proyecto que se entrega y se olvida.',
+  },
+];
+---
+
+<section id="standard" class="section-block">
+  <div class="section-shell">
+    <SectionHead
+      index="04"
+      name="El estándar Flaaps"
+      meta="08 principios"
+      title="Por qué Flaaps."
+      description="Ocho criterios que aplicamos en cada proyecto, del primer diagnóstico al último deploy."
+    />
+
+    <div
+      class="grid grid-cols-1 overflow-hidden rounded-2xl border border-divider bg-divider gap-px compact:grid-cols-2 split:grid-cols-3"
+      data-reveal
+    >
+      {
+        principles.map((item, i) => (
+          <article
+            data-snap
+            class="flex min-h-[200px] flex-col gap-3.5 bg-canvas px-7 py-8 transition-colors duration-500 hover:bg-surface-container-lowest"
+          >
+            <div class="flex items-center gap-3">
+              <span class="flex h-8 w-8 items-center justify-center rounded-full border border-control">
+                <svg
+                  class="text-primary"
+                  fill="none"
+                  height="14"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="14"
+                  aria-hidden="true"
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <span class="font-mono text-[11px] text-outline">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+            </div>
+            <h3 class="mt-auto font-geist font-semibold text-xl text-primary">
+              {item.title}
+            </h3>
+            <p class="font-inter text-[15px] leading-[1.55] text-on-surface-variant">
+              {item.description}
+            </p>
+          </article>
+        ))
+      }
+
+      <a
+        href="#contact"
+        data-snap
+        class="flex min-h-[200px] flex-col justify-between bg-surface-container-lowest px-7 py-8 transition-colors duration-500 hover:bg-surface-container-low max-split:col-span-full"
+      >
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-outline">
+            Siguiente paso
+          </span>
+          <span class="font-mono text-[11px] text-outline">09</span>
+        </div>
+        <div>
+          <h3 class="font-geist font-semibold text-xl text-primary">
+            Aplicado a tu operación.
+          </h3>
+          <p class="mt-3 font-geist font-medium text-xs uppercase tracking-[0.05em] text-primary">
+            Hablemos →
+          </p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>

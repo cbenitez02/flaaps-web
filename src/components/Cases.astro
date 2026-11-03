@@ -1,0 +1,121 @@
+---
+import SectionHead from './SectionHead.astro';
+
+const projects = [
+  {
+    n: '01',
+    location: 'CABA · Provincia',
+    category: 'Control de Plagas',
+    title: 'CIEM Fumigación',
+    description:
+      'Solución de captación de leads para un servicio de control integral de plagas en CABA y Provincia. Recorrido, CTAs y formularios pensados para convertir consultas en presupuestos.',
+    focus: 'Captación de leads',
+    tech: 'Astro, Tailwind',
+    image: '/images/projects/ciem-fumigacion.png',
+    imageAlt: 'Sitio web de CIEM Fumigación',
+    url: 'https://ciem-fumigaciones.netlify.app/',
+    reverse: false,
+  },
+  {
+    n: '02',
+    location: 'Córdoba',
+    category: 'Estudio Jurídico',
+    title: 'Ridolfi Esteban',
+    description:
+      'Plataforma de presencia y captación para un estudio jurídico en Córdoba. Identidad editorial, recorrido claro y un camino directo hacia la consulta.',
+    focus: 'Canal de consultas',
+    tech: 'Astro, Tailwind',
+    image: '/images/projects/ridolfi-esteban.png',
+    imageAlt: 'Sitio web de Estudio Jurídico Ridolfi',
+    url: 'https://ridolfi-web.netlify.app/',
+    reverse: true,
+  },
+];
+---
+
+<section id="cases" class="section-block">
+  <div class="section-shell">
+    <SectionHead
+      index="02"
+      name="Casos recientes"
+      meta="02 proyectos"
+      title="De una necesidad a una solución concreta."
+      titleMax="16ch"
+      description="Casos donde una necesidad de negocio se convirtió en una solución concreta."
+    />
+
+    <div class="flex flex-col gap-[clamp(72px,9vw,128px)]">
+      {
+        projects.map((project) => (
+          <article
+            class:list={[
+              'grid items-center gap-[clamp(28px,4vw,64px)] split:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]',
+              project.reverse && 'split:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]',
+            ]}
+            data-reveal
+          >
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-snap
+              class:list={[
+                'group block overflow-hidden rounded-2xl border border-hairline bg-surface-container-lowest aspect-[1024/488] transition-[border-color,box-shadow] duration-500 hover:border-hover hover:shadow-[var(--shadow-card-hover)]',
+                project.reverse && 'split:order-2',
+              ]}
+              aria-label={`Ver solución de ${project.title}`}
+            >
+              <img
+                alt={project.imageAlt}
+                class="h-full w-full object-cover object-top opacity-80 transition-[opacity,transform] duration-700 ease-[var(--ease-brand)] group-hover:scale-[1.03] group-hover:opacity-100 group-hover:duration-[1200ms]"
+                src={project.image}
+                loading="lazy"
+              />
+            </a>
+
+            <div class="flex flex-col gap-6">
+              <div class="flex justify-between font-mono text-[11px] uppercase tracking-[0.1em] text-outline">
+                <span>Caso {project.n}</span>
+                <span>{project.location}</span>
+              </div>
+              <h3 class="font-geist font-semibold text-[clamp(32px,3.4vw,48px)] tracking-[-0.035em] text-primary">
+                {project.title}
+              </h3>
+              <p class="font-inter text-base leading-[1.6] text-on-surface-variant">
+                {project.description}
+              </p>
+              <dl class="grid grid-cols-3 gap-4 border-t border-hairline pt-4">
+                <div>
+                  <dt class="font-geist font-medium text-[10px] uppercase tracking-[0.1em] text-outline">
+                    Categoría
+                  </dt>
+                  <dd class="pt-4 text-sm text-primary">{project.category}</dd>
+                </div>
+                <div>
+                  <dt class="font-geist font-medium text-[10px] uppercase tracking-[0.1em] text-outline">
+                    Foco
+                  </dt>
+                  <dd class="pt-4 text-sm text-primary">{project.focus}</dd>
+                </div>
+                <div>
+                  <dt class="font-geist font-medium text-[10px] uppercase tracking-[0.1em] text-outline">
+                    Tecnologías
+                  </dt>
+                  <dd class="pt-4 text-sm text-primary">{project.tech}</dd>
+                </div>
+              </dl>
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-max font-geist font-medium text-xs uppercase tracking-[0.05em] text-primary border-b border-hover pb-1 hover:opacity-80"
+              >
+                Ver solución ↗
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
